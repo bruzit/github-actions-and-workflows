@@ -8,6 +8,7 @@ inputs:
   app-id:
     required: false
     description: Deprecated GitHub App ID, used only when client-id is empty.
+    deprecationMessage: Use client-id instead.
   app-private-key:
     required: true
     description: GitHub App private key used to create the GitHub App token.
