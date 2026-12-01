@@ -61,7 +61,7 @@ jobs:
         if: steps.fixes.outputs.changed == 'true'
         uses: actions/create-github-app-token@v3
         with:
-          app-id: ${{ vars.GH_AUTOFIX_APP_ID }}
+          client-id: ${{ vars.GH_AUTOFIX_APP_CLIENT_ID }}
           private-key: ${{ secrets.GH_AUTOFIX_APP_PEM_FILE }}
           repositories: ${{ github.event.repository.name }}
           permission-contents: write

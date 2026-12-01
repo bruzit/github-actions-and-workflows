@@ -47,15 +47,15 @@ jobs:
       - name: Semantic Release
         uses: bruzit/github-actions-and-workflows/semantic-release@v0
         with:
-          app-id: ${{ vars.GH_SEM_REL_APP_ID }}
+          client-id: ${{ vars.GH_SEM_REL_APP_CLIENT_ID }}
           app-private-key: ${{ secrets.GH_SEM_REL_APP_PEM_FILE }}
 ```
 
 To install additional semantic-release plugins, list them space-separated in the optional `plugins` input, e.g. `"@semantic-release/exec"`.
 
-The job needs no `GITHUB_TOKEN` permissions: the action creates an installation token for the calling repository with `contents`, `issues` and `pull-requests` write and uses it for the checkout, the changelog commit, tag pushes, the GitHub release and release comments. There's no `GITHUB_TOKEN` fallback: `app-id` and `app-private-key` are required. A local `uses: ./semantic-release` needs a prior `actions/checkout` with `persist-credentials: false`.
+The job needs no `GITHUB_TOKEN` permissions: the action creates an installation token for the calling repository with `contents`, `issues` and `pull-requests` write and uses it for the checkout, the changelog commit, tag pushes, the GitHub release and release comments. There's no `GITHUB_TOKEN` fallback: `client-id` and `app-private-key` are required. A local `uses: ./semantic-release` needs a prior `actions/checkout` with `persist-credentials: false`.
 
-[BruzIT GitHub Organization as Code](https://github.com/bruzit/github-organization-as-code) provisions the `release` environment, its `GH_SEM_REL_APP_ID` variable and `GH_SEM_REL_APP_PEM_FILE` secret from [`bruzit.yaml` of bruzit/.github](https://github.com/bruzit/.github/blob/main/bruzit.yaml); don't create them by hand or as repository variables or secrets. The organization environment is added to every repository and deployable from the default branch only; the App bypasses the default-branch ruleset to push the changelog commit:
+[BruzIT GitHub Organization as Code](https://github.com/bruzit/github-organization-as-code) provisions the `release` environment, its `GH_SEM_REL_APP_CLIENT_ID` variable and `GH_SEM_REL_APP_PEM_FILE` secret from [`bruzit.yaml` of bruzit/.github](https://github.com/bruzit/.github/blob/main/bruzit.yaml); don't create them by hand or as repository variables or secrets. The organization environment is added to every repository and deployable from the default branch only; the App bypasses the default-branch ruleset to push the changelog commit:
 
 ```yaml
 ---
@@ -65,7 +65,7 @@ organization:
       deployment_branches:
         - ~DEFAULT_BRANCH
       variables:
-        GH_SEM_REL_APP_ID: "123456"
+        GH_SEM_REL_APP_CLIENT_ID: "Iv1.0123456789abcdef"
       secrets:
         - GH_SEM_REL_APP_PEM_FILE
   rulesets:
@@ -120,7 +120,7 @@ Require only `Required (MegaLinter)` in the ruleset.
 
 The caller grants `contents: read` for the checkout and `pull-requests: write` for MegaLinter's pull request comments, both with `GITHUB_TOKEN`; a called workflow's `GITHUB_TOKEN` cannot exceed the caller's permissions. Linters never get the App token.
 
-The workflow pushes fixes as a GitHub App: commits pushed with `GITHUB_TOKEN` trigger no workflows and would leave the pull request head without the required checks. Only after MegaLinter succeeds with applied fixes on a pull request from the same repository, the workflow creates an installation token for the calling repository with `contents: write`, commits `style: apply megalinter fixes` as the App and pushes it to the pull request branch; the push re-runs the checks. The job uses the `autofix` environment without creating deployments; BruzIT GitHub Organization as Code provisions its `GH_AUTOFIX_APP_ID` variable and `GH_AUTOFIX_APP_PEM_FILE` secret like the `release` environment above. Pass the secret explicitly from the caller: a called workflow reads an environment secret only under a name its caller passes, and `secrets: inherit` fails zizmor. This App needs only Contents: Read and write and no ruleset bypass. Pull requests from forks and Dependabot get no secrets, so MegaLinter only reports their findings.
+The workflow pushes fixes as a GitHub App: commits pushed with `GITHUB_TOKEN` trigger no workflows and would leave the pull request head without the required checks. Only after MegaLinter succeeds with applied fixes on a pull request from the same repository, the workflow creates an installation token for the calling repository with `contents: write`, commits `style: apply megalinter fixes` as the App and pushes it to the pull request branch; the push re-runs the checks. The job uses the `autofix` environment without creating deployments; BruzIT GitHub Organization as Code provisions its `GH_AUTOFIX_APP_CLIENT_ID` variable and `GH_AUTOFIX_APP_PEM_FILE` secret like the `release` environment above. Pass the secret explicitly from the caller: a called workflow reads an environment secret only under a name its caller passes, and `secrets: inherit` fails zizmor. This App needs only Contents: Read and write and no ruleset bypass. Pull requests from forks and Dependabot get no secrets, so MegaLinter only reports their findings.
 
 Create `.mega-linter.yaml` listing the linters for the repository, for example:
 
@@ -180,7 +180,7 @@ jobs:
       GH_RENOVATE_APP_PEM_FILE: ${{ secrets.GH_RENOVATE_APP_PEM_FILE }}
 ```
 
-The workflow creates an installation token for the whole organization and runs Renovate with `autodiscover` on every repository the App is installed on; `GITHUB_TOKEN` is unused. The job uses the `renovate` environment without creating deployments; its `GH_RENOVATE_APP_ID` variable and `GH_RENOVATE_APP_PEM_FILE` secret exist in the `.github` repository only. Runs of one organization are serialized.
+The workflow creates an installation token for the whole organization and runs Renovate with `autodiscover` on every repository the App is installed on; `GITHUB_TOKEN` is unused. The job uses the `renovate` environment without creating deployments; its `GH_RENOVATE_APP_CLIENT_ID` variable and `GH_RENOVATE_APP_PEM_FILE` secret exist in the `.github` repository only. Runs of one organization are serialized.
 
 Create the GitHub App per [Renovate Docs: GitHub](https://docs.renovatebot.com/modules/platform/github/): webhook off; repository permissions Administration, Dependabot alerts and Metadata: Read, Checks, Commit statuses, Contents, Issues, Pull requests and Workflows: Read and write; organization permission Members: Read; generate a private key; install it on all repositories of the organization.
 
