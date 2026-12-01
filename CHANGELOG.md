@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.16.0](https://github.com/bruzit/github-actions-and-workflows/compare/v0.15.0...v0.16.0) (2026-12-01)
+
+### Features
+
+* **semantic-release:** deprecate app-id input in favour of client-id ([1bbc92f](https://github.com/bruzit/github-actions-and-workflows/commit/1bbc92fa45e8ce2c496929e353df662fe84dc5da))
+
 ## [0.15.0](https://github.com/bruzit/github-actions-and-workflows/compare/v0.14.0...v0.15.0) (2026-11-21)
 
 ### Features
