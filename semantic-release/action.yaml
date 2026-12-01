@@ -2,9 +2,12 @@
 name: Semantic Release
 description: Run semantic-release with the Conventional Commits preset, starting untagged repositories at v0.0.0, and move the major tags.
 inputs:
+  client-id:
+    required: false
+    description: GitHub App client ID used to create the GitHub App token.
   app-id:
-    required: true
-    description: GitHub App ID used to create the GitHub App token.
+    required: false
+    description: Deprecated GitHub App ID, used only when client-id is empty.
   app-private-key:
     required: true
     description: GitHub App private key used to create the GitHub App token.
@@ -19,6 +22,7 @@ runs:
       uses: actions/create-github-app-token@v3
       id: gh-app-token
       with:
+        client-id: ${{ inputs.client-id }}
         app-id: ${{ inputs.app-id }}
         private-key: ${{ inputs.app-private-key }}
         repositories: ${{ github.repository }}

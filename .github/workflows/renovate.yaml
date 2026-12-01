@@ -23,7 +23,7 @@ jobs:
         id: app-token
         uses: actions/create-github-app-token@v3
         with:
-          app-id: ${{ vars.GH_RENOVATE_APP_ID }}
+          client-id: ${{ vars.GH_RENOVATE_APP_CLIENT_ID }}
           private-key: ${{ secrets.GH_RENOVATE_APP_PEM_FILE }}
           owner: ${{ github.repository_owner }} # zizmor: ignore[github-app]
           permission-administration: read
