@@ -142,7 +142,7 @@ name: MegaLinter Scheduled
 
 on:
   schedule:
-    - cron: "0 6 * * 1"
+    - cron: "43 6 * * 1"
   workflow_dispatch:
 
 jobs:
@@ -168,7 +168,7 @@ name: Renovate
 
 on:
   schedule:
-    - cron: "0 * * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 jobs:
