@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.17.0](https://github.com/bruzit/github-actions-and-workflows/compare/v0.16.0...v0.17.0) (2026-12-04)
+
+### ⚠ BREAKING CHANGES
+
+* **semantic-release:** remove deprecated app-id input
+
+### Features
+
+* **semantic-release:** remove deprecated app-id input ([10a902b](https://github.com/bruzit/github-actions-and-workflows/commit/10a902bfb93139bab30b0633bc4033dd2a2fbe02))
+
 ## [0.16.0](https://github.com/bruzit/github-actions-and-workflows/compare/v0.15.0...v0.16.0) (2026-12-01)
 
 ### Features
