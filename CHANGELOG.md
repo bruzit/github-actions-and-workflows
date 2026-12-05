@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.17.1](https://github.com/bruzit/github-actions-and-workflows/compare/v0.17.0...v0.17.1) (2026-12-05)
+
+### Bug Fixes
+
+* **megalinter:** pin gitleaks image by digest ([40dfd60](https://github.com/bruzit/github-actions-and-workflows/commit/40dfd60b0c7919c5bee0df2f3ea88bdedae7f21c))
+
 ## [0.17.0](https://github.com/bruzit/github-actions-and-workflows/compare/v0.16.0...v0.17.0) (2026-12-04)
 
 ### ⚠ BREAKING CHANGES
