@@ -21,7 +21,7 @@ jobs:
     steps:
       - name: Create GitHub App token
         id: app-token
-        uses: actions/create-github-app-token@v3
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
         with:
           client-id: ${{ vars.GH_RENOVATE_APP_CLIENT_ID }}
           private-key: ${{ secrets.GH_RENOVATE_APP_PEM_FILE }}
@@ -36,7 +36,7 @@ jobs:
           permission-vulnerability-alerts: read
           permission-workflows: write
       - name: Renovate
-        uses: renovatebot/github-action@v48.0.1
+        uses: renovatebot/github-action@6ade2f452bcca36cb9f578a9ca21cb1f16894fa5 # v48.0.1
         env:
           RENOVATE_AUTODISCOVER: true
         with:

@@ -29,13 +29,13 @@ jobs:
       pull-requests: write
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
           persist-credentials: false
           ref: ${{ github.event.pull_request.head.repo.full_name == github.repository && github.head_ref || '' }}
       - name: MegaLinter
-        uses: oxsecurity/megalinter/flavors/terraform@v10
+        uses: oxsecurity/megalinter/flavors/terraform@f2fe8c1cba37091848df3e524066c8c23ef353ed # v10
         env:
           APPLY_FIXES: all
           VALIDATE_ALL_CODEBASE: ${{ inputs.validate_all_codebase || false }}
@@ -59,7 +59,7 @@ jobs:
       - name: Create GitHub App token
         id: app-token
         if: steps.fixes.outputs.changed == 'true'
-        uses: actions/create-github-app-token@v3
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
         with:
           client-id: ${{ vars.GH_AUTOFIX_APP_CLIENT_ID }}
           private-key: ${{ secrets.GH_AUTOFIX_APP_PEM_FILE }}

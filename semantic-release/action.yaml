@@ -16,7 +16,7 @@ runs:
   using: composite
   steps:
     - name: Create GitHub App token
-      uses: actions/create-github-app-token@v3
+      uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
       id: gh-app-token
       with:
         client-id: ${{ inputs.client-id }}
@@ -41,7 +41,7 @@ runs:
           echo "GIT_COMMITTER_EMAIL=$email"
         } >> "$GITHUB_ENV"
     - name: Checkout repository
-      uses: actions/checkout@v7
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       with:
         token: ${{ steps.gh-app-token.outputs.token }}
         fetch-depth: 0
@@ -54,7 +54,7 @@ runs:
         git tag v0.0.0 "$root"
         git push origin refs/tags/v0.0.0
     - name: Set up Node.js
-      uses: actions/setup-node@v7
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
       with:
         node-version: 'lts/*'
     - name: Install Semantic Release  # zizmor: ignore[adhoc-packages] lockfiles are not committed by design
