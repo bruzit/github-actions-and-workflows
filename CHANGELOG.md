@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.17.2](https://github.com/bruzit/github-actions-and-workflows/compare/v0.17.1...v0.17.2) (2026-12-11)
+
+### Bug Fixes
+
+* **semantic-release:** explain a rejected bootstrap tag push ([e729621](https://github.com/bruzit/github-actions-and-workflows/commit/e729621fc2f71921945b9d1b193dbd8a2949419c))
+
 ## [0.17.1](https://github.com/bruzit/github-actions-and-workflows/compare/v0.17.0...v0.17.1) (2026-12-05)
 
 ### Bug Fixes
