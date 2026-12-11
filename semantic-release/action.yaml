@@ -52,7 +52,7 @@ runs:
         [ -n "$(git tag --list 'v*.*.*' --merged HEAD)" ] && exit 0
         root=$(git rev-list --max-parents=0 HEAD | tail -n 1)
         git tag v0.0.0 "$root"
-        git push origin refs/tags/v0.0.0
+        git push origin refs/tags/v0.0.0 || { echo "::error::Cannot push v0.0.0 to the first commit $root (a workflow changed since). Tag it by hand: git tag v0.0.0 $root && git push origin v0.0.0"; exit 1; }
     - name: Set up Node.js
       uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
       with:

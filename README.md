@@ -9,7 +9,7 @@ Reusable GitHub Actions and Workflows forming the CI baseline for every BruzIT r
 
 ## Features
 
-- Semantic Release: [`semantic-release/action.yaml`](semantic-release/action.yaml) composite action with the Conventional Commits preset. It tags SemVer versions, from `v0.0.0` on the root commit of an untagged repository, moves the major tag (`v0`), and publishes [GitHub releases](../../releases) and [`CHANGELOG.md`](CHANGELOG.md), all pushed as a GitHub App.
+- Semantic Release: [`semantic-release/action.yaml`](semantic-release/action.yaml) composite action with the Conventional Commits preset. It tags SemVer versions, from `v0.0.0` on the root commit of an untagged repository (GitHub rejects that push when a workflow changed since the first commit; then tag the first commit `v0.0.0` by hand), moves the major tag (`v0`), and publishes [GitHub releases](../../releases) and [`CHANGELOG.md`](CHANGELOG.md), all pushed as a GitHub App.
 - MegaLinter: reusable [`.github/workflows/megalinter.yaml`](.github/workflows/megalinter.yaml) workflow with the `terraform` flavor. It commits fixes back to same-repository pull requests and runs a gitleaks secret scan ([gitleaks/gitleaks GitHub repository](https://github.com/gitleaks/gitleaks)) of the pull request's commits, or of the full history outside pull requests. It uses MegaLinter's default rules, except [`.markdownlint.yaml`](.markdownlint.yaml) (no line length) and [`zizmor.yaml`](zizmor.yaml) (tag-pinned actions allowed).
 - Renovate: reusable [`.github/workflows/renovate.yaml`](.github/workflows/renovate.yaml) workflow. It runs self-hosted Renovate ([renovatebot/github-action GitHub repository](https://github.com/renovatebot/github-action)) as a GitHub App on every repository of the calling organization.
 
