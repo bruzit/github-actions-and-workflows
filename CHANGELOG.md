@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.18.1](https://github.com/bruzit/github-actions-and-workflows/compare/v0.18.0...v0.18.1) (2026-12-16)
+
+### Bug Fixes
+
+* **megalinter:** fail scheduled runs that applied fixes ([a37d2cb](https://github.com/bruzit/github-actions-and-workflows/commit/a37d2cbe8fa0957a3699dfbfac2aad00bffa1d18))
+
 ## [0.18.0](https://github.com/bruzit/github-actions-and-workflows/compare/v0.17.2...v0.18.0) (2026-12-16)
 
 ### Features
