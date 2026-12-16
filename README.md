@@ -10,7 +10,7 @@ Reusable GitHub Actions and Workflows forming the CI baseline for every BruzIT r
 ## Features
 
 - Semantic Release: [`semantic-release/action.yaml`](semantic-release/action.yaml) composite action with the Conventional Commits preset. It tags SemVer versions, from `v0.0.0` on the root commit of an untagged repository (GitHub rejects that push when a workflow changed since the first commit; then tag the first commit `v0.0.0` by hand), moves the major tag (`v0`), and publishes [GitHub releases](../../releases) and [`CHANGELOG.md`](CHANGELOG.md), all pushed as a GitHub App.
-- MegaLinter: reusable [`.github/workflows/megalinter.yaml`](.github/workflows/megalinter.yaml) workflow with the `terraform` flavor. It commits fixes back to same-repository pull requests and runs a gitleaks secret scan ([gitleaks/gitleaks GitHub repository](https://github.com/gitleaks/gitleaks)) of the pull request's commits, or of the full history outside pull requests. It uses MegaLinter's default rules, except [`.markdownlint.yaml`](.markdownlint.yaml) (no line length) and [`zizmor.yaml`](zizmor.yaml) (tag-pinned actions allowed).
+- MegaLinter: reusable [`.github/workflows/megalinter.yaml`](.github/workflows/megalinter.yaml) workflow with the `terraform` flavor. It commits fixes back to same-repository pull requests and runs a gitleaks secret scan ([gitleaks/gitleaks GitHub repository](https://github.com/gitleaks/gitleaks)) of the pull request's commits, or of the full history of all branches outside pull requests, in its own job `Secret scan`. It uses MegaLinter's default rules, except [`.markdownlint.yaml`](.markdownlint.yaml) (no line length) and [`zizmor.yaml`](zizmor.yaml) (tag-pinned actions allowed).
 - Renovate: reusable [`.github/workflows/renovate.yaml`](.github/workflows/renovate.yaml) workflow. It runs self-hosted Renovate ([renovatebot/github-action GitHub repository](https://github.com/renovatebot/github-action)) as a GitHub App on every repository of the calling organization.
 
 ## Installation and Setup
@@ -185,6 +185,18 @@ The workflow creates an installation token for the whole organization and runs R
 Create the GitHub App per [Renovate Docs: GitHub](https://docs.renovatebot.com/modules/platform/github/): webhook off; repository permissions Administration, Dependabot alerts and Metadata: Read, Checks, Commit statuses, Contents, Issues, Pull requests and Workflows: Read and write; organization permission Members: Read; generate a private key; install it on all repositories of the organization.
 
 Repositories without a Renovate configuration get an onboarding pull request, which extends the organization preset `renovate-config.json` of the `.github` repository when present ([Renovate Docs: Shareable Config Presets](https://docs.renovatebot.com/config-presets/)).
+
+### Handle Secret Scan Findings
+
+A failed `Secret scan` job has one of two annotations: `Secret found`, or `Secret scan broken` when the scan did not finish. The log names no file or commit, because any signed-in GitHub user can read the logs of a public repository.
+
+On `Secret found`:
+
+1. Find the secret: in a fresh clone of the repository, run the `docker run` command that the job log prints (needs Docker). It shows file, line and commit, not the value. For a pull request from a fork, run `gh pr checkout NUMBER` first. If nothing is found, the branch was rewritten or deleted after the scan; the secret is still exposed: `git fetch origin COMMIT && git checkout FETCH_HEAD` with the pull request's head commit, then run the command again.
+2. Revoke it at its issuer, create a new one and replace it where it is used, within 24 hours. Removing it from the code or the history is not enough. Check the issuer's logs for misuse ([GitHub Docs: Remediating a leaked secret in your repository](https://docs.github.com/en/code-security/tutorials/remediate-leaked-secrets/remediating-a-leaked-secret)).
+3. Only then add the `Fingerprint` from step 1 as a line to `.gitleaksignore` in the repository root. Until then the weekly run fails again each week. For a false positive, do only this step. In a pull request, leave out the commit at the start of the fingerprint (`file:rule:line`), because the rebase merge changes it.
+
+GitHub e-mails a failed scheduled run only to the user who last changed its `cron` line or re-enabled the workflow, otherwise to its creator. In a repository that an App created from a template, that is the App: disable and enable the workflow once as the user who should get the e-mails.
 
 ## Support
 
