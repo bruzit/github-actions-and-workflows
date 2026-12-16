@@ -80,8 +80,38 @@ jobs:
           git add --all
           git -c user.name="$name" -c user.email="$email" commit --message "style: apply megalinter fixes"
           git push origin "HEAD:refs/heads/$HEAD_REF"
+
+  secret-scan:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.repo.full_name == github.repository && github.head_ref || '' }}
       - name: Gitleaks
-        if: ${{ !cancelled() }}
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        run: docker run --rm -v "${GITHUB_WORKSPACE}:/repo" ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f git --redact --verbose ${BASE_SHA:+"--log-opts=${BASE_SHA}..HEAD"} /repo
+          GUIDE: https://github.com/bruzit/github-actions-and-workflows#handle-secret-scan-findings
+          IMAGE: ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+        run: |
+          log="$RUNNER_TEMP/gitleaks.log"
+          code=0
+          # No --verbose: it prints the secret's location to a log that can be public.
+          docker run --rm -v "${GITHUB_WORKSPACE}:/repo" "$IMAGE" \
+            git --redact --no-banner --no-color --exit-code 99 \
+            ${BASE_SHA:+"--log-opts=${BASE_SHA}..HEAD"} /repo > "$log" 2>&1 || code=$?
+          cat "$log"
+          if [ "$code" -eq 99 ]; then
+            echo "To find it, run in a clone: docker run --rm -v \"\$PWD:/repo\" $IMAGE git --redact --verbose /repo"
+            echo "::error title=Secret found::Rotate it first. Steps: $GUIDE"
+          # gitleaks exits 0 when its git command fails.
+          elif [ "$code" -ne 0 ] || grep -qE '\b(ERR|FTL)\b' "$log"; then
+            echo "::error title=Secret scan broken::The scan did not finish, so it says nothing about secrets. Read the log."
+            code=1
+          fi
+          exit "$code"
