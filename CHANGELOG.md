@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.18.0](https://github.com/bruzit/github-actions-and-workflows/compare/v0.17.2...v0.18.0) (2026-12-16)
+
+### Features
+
+* **megalinter:** alert on secrets in a separate job ([6a73e90](https://github.com/bruzit/github-actions-and-workflows/commit/6a73e9082dea5d0e93800c12f7f307d35c9a7c25))
+
 ## [0.17.2](https://github.com/bruzit/github-actions-and-workflows/compare/v0.17.1...v0.17.2) (2026-12-11)
 
 ### Bug Fixes
