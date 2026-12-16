@@ -156,7 +156,7 @@ jobs:
       validate_all_codebase: true
 ```
 
-Outside pull requests, the workflow commits no fixes; findings fail the run.
+Outside pull requests, the workflow commits no fixes; findings and applied fixes fail the run.
 
 ### Use Renovate Workflow
 

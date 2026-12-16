@@ -38,6 +38,7 @@ jobs:
         uses: oxsecurity/megalinter/flavors/terraform@f2fe8c1cba37091848df3e524066c8c23ef353ed # v10
         env:
           APPLY_FIXES: all
+          FAIL_IF_UPDATED_SOURCES: ${{ github.event_name != 'pull_request' }}
           VALIDATE_ALL_CODEBASE: ${{ inputs.validate_all_codebase || false }}
           ACTION_ZIZMOR_UNSECURED_ENV_VARIABLES: GITHUB_TOKEN
           DISABLE_LINTERS: YAML_PRETTIER
