@@ -7,6 +7,8 @@
 
 Reusable GitHub Actions and Workflows forming the CI baseline for every BruzIT repository: semantic-release versioning, MegaLinter linting and Renovate dependency updates.
 
+Maturity: `v0`, best-effort support.
+
 ## Features
 
 - Semantic Release: [`semantic-release/action.yaml`](semantic-release/action.yaml) composite action with the Conventional Commits preset. It tags SemVer versions, from `v0.0.0` on the root commit of an untagged repository (GitHub rejects that push when a workflow changed since the first commit; then tag the first commit `v0.0.0` by hand), moves the major tag (`v0`), and publishes [GitHub releases](../../releases) and [`CHANGELOG.md`](CHANGELOG.md), all pushed as a GitHub App.
