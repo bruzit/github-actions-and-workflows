@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.19.0](https://github.com/bruzit/github-actions-and-workflows/compare/v0.18.2...v0.19.0) (2026-12-18)
+
+### Features
+
+* **megalinter:** fail grype scans only on critical vulnerabilities ([5904d34](https://github.com/bruzit/github-actions-and-workflows/commit/5904d34ea1b765a69b1bfe54954391a371cb03eb))
+
 ## [0.18.2](https://github.com/bruzit/github-actions-and-workflows/compare/v0.18.1...v0.18.2) (2026-12-18)
 
 ### Bug Fixes
