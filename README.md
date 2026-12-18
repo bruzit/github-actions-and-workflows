@@ -9,10 +9,32 @@ Reusable GitHub Actions and Workflows forming the CI baseline for every BruzIT r
 
 Maturity: `v0`, best-effort support.
 
+## Contents
+
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+
+- [Features](#features)
+- [Installation and Setup](#installation-and-setup)
+- [Usage](#usage)
+  - [Use Semantic Release Action](#use-semantic-release-action)
+  - [Use MegaLinter Workflow](#use-megalinter-workflow)
+  - [Use Renovate Workflow](#use-renovate-workflow)
+  - [Handle Secret Scan Findings](#handle-secret-scan-findings)
+  - [Add Table of Contents](#add-table-of-contents)
+- [Support](#support)
+- [Development](#development)
+  - [Linting](#linting)
+- [Contributing](#contributing)
+- [License and Copyright](#license-and-copyright)
+- [Stats](#stats)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ## Features
 
 - Semantic Release: [`semantic-release/action.yaml`](semantic-release/action.yaml) composite action with the Conventional Commits preset. It tags SemVer versions, from `v0.0.0` on the root commit of an untagged repository (GitHub rejects that push and the one of `v0` when a workflow changed since the first commit; then tag the first commit `v0.0.0` and `v0` by hand, as the error says), moves the major tag (`v0`), and publishes [GitHub releases](../../releases) and [`CHANGELOG.md`](CHANGELOG.md), all pushed as a GitHub App.
-- MegaLinter: reusable [`.github/workflows/megalinter.yaml`](.github/workflows/megalinter.yaml) workflow with the `terraform` flavor. It commits fixes back to same-repository pull requests and runs a gitleaks secret scan ([gitleaks/gitleaks GitHub repository](https://github.com/gitleaks/gitleaks)) of the pull request's commits, or of the full history of all branches outside pull requests, in its own job `Secret scan`. It uses MegaLinter's default rules, except [`.markdownlint.yaml`](.markdownlint.yaml) (no line length) and [`zizmor.yaml`](zizmor.yaml) (tag-pinned actions allowed).
+- MegaLinter: reusable [`.github/workflows/megalinter.yaml`](.github/workflows/megalinter.yaml) workflow with the `terraform` flavor. It commits fixes back to same-repository pull requests and runs a gitleaks secret scan ([gitleaks/gitleaks GitHub repository](https://github.com/gitleaks/gitleaks)) of the pull request's commits, or of the full history of all branches outside pull requests, in its own job `Secret scan`, and checks a generated README table of contents in its job `Table of contents`. It uses MegaLinter's default rules, except [`.markdownlint.yaml`](.markdownlint.yaml) (no line length) and [`zizmor.yaml`](zizmor.yaml) (tag-pinned actions allowed).
 - Renovate: reusable [`.github/workflows/renovate.yaml`](.github/workflows/renovate.yaml) workflow. It runs self-hosted Renovate ([renovatebot/github-action GitHub repository](https://github.com/renovatebot/github-action)) as a GitHub App on every repository of the calling organization.
 
 ## Installation and Setup
@@ -199,6 +221,25 @@ On `Secret found`:
 3. Only then add the `Fingerprint` from step 1 as a line to `.gitleaksignore` in the repository root. Until then the weekly run fails again each week. For a false positive, do only this step. In a pull request, leave out the commit at the start of the fingerprint (`file:rule:line`), because the rebase merge changes it.
 
 GitHub e-mails a failed scheduled run only to the user who last changed its `cron` line or re-enabled the workflow, otherwise to its creator. In a repository that an App created from a template, that is the App: disable and enable the workflow once as the user who should get the e-mails.
+
+### Add Table of Contents
+
+GitHub shows an outline of every README. A long README that is also read outside GitHub can carry a generated table of contents in a `## Contents` section before `## Features`:
+
+```markdown
+## Contents
+
+<!-- START doctoc -->
+<!-- END doctoc -->
+```
+
+Generate it with doctoc ([thlorenz/doctoc GitHub repository](https://github.com/thlorenz/doctoc)), which needs Node.js, and commit the result:
+
+```shell
+npx --yes doctoc@2.5.0 --update-only README.md
+```
+
+The MegaLinter workflow's job `Table of contents` runs the same doctoc version with `--dryrun` on the root `README.md` and fails when the table differs from the headings below it; it commits nothing. A README without the doctoc block is not checked.
 
 ## Support
 

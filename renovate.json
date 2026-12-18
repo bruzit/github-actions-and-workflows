@@ -11,6 +11,14 @@
         "(?<depName>ghcr\\.io/gitleaks/gitleaks):(?<currentValue>v[0-9.]+)@(?<currentDigest>sha256:[a-f0-9]{64})"
       ],
       "datasourceTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.github/workflows/megalinter\\.yaml$/", "/^README\\.md$/"],
+      "matchStrings": [
+        "(?:DOCTOC: |npx --yes )(?<depName>doctoc)@(?<currentValue>[0-9]+\\.[0-9]+\\.[0-9]+)"
+      ],
+      "datasourceTemplate": "npm"
     }
   ]
 }

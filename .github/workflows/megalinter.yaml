@@ -117,3 +117,24 @@ jobs:
             code=1
           fi
           exit "$code"
+
+  table-of-contents:
+    name: Table of contents
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Doctoc
+        env:
+          DOCTOC: doctoc@2.5.0
+        run: |
+          code=0
+          npx --yes "$DOCTOC" --dryrun --update-only README.md || code=$?
+          if [ "$code" -eq 1 ]; then
+            echo "::error title=Stale table of contents::Run npx --yes $DOCTOC --update-only README.md and commit the result."
+          fi
+          exit "$code"
