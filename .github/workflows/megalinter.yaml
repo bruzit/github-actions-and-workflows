@@ -45,6 +45,7 @@ jobs:
           FORMATTERS_DISABLE_ERRORS: false
           MARKDOWN_FILTER_REGEX_EXCLUDE: "(CHANGELOG\\.md)"
           MARKDOWN_MARKDOWNLINT_CONFIG_FILE: .markdownlint.yaml
+          REPOSITORY_GRYPE_ARGUMENTS: --fail-on critical
           SHOW_ELAPSED_TIME: true
           FLAVOR_SUGGESTIONS: false
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
