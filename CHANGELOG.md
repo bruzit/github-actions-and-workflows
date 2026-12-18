@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.18.2](https://github.com/bruzit/github-actions-and-workflows/compare/v0.18.1...v0.18.2) (2026-12-18)
+
+### Bug Fixes
+
+* **semantic-release:** explain a rejected major tag push ([920f9f2](https://github.com/bruzit/github-actions-and-workflows/commit/920f9f2f2d366168c9c982694cc6d8179db7c1b2))
+
 ## [0.18.1](https://github.com/bruzit/github-actions-and-workflows/compare/v0.18.0...v0.18.1) (2026-12-16)
 
 ### Bug Fixes
