@@ -16,7 +16,7 @@ runs:
   using: composite
   steps:
     - name: Create GitHub App token
-      uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
+      uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
       id: gh-app-token
       with:
         client-id: ${{ inputs.client-id }}
