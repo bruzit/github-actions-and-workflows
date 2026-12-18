@@ -134,7 +134,7 @@ ENABLE:
   - YAML
 ```
 
-Add `ANSIBLE`, `BASH` or `TERRAFORM` to `ENABLE` as needed; ansible-lint additionally requires an `.ansible-lint` file. Copy [`.markdownlint.yaml`](.markdownlint.yaml) and [`zizmor.yaml`](zizmor.yaml) into the repository root and add `megalinter-reports/` to `.gitignore`.
+Add `ANSIBLE`, `BASH` or `TERRAFORM` to `ENABLE` as needed; ansible-lint additionally requires an `.ansible-lint` file. Repositories with dependency lock files add `REPOSITORY_GRYPE` to `ENABLE_LINTERS`: Grype ([anchore/grype GitHub repository](https://github.com/anchore/grype)) scans the whole repository, fails on critical vulnerabilities and reports the rest; ignore a single finding with a `reason` in a `.grype.yaml` in the repository root. Copy [`.markdownlint.yaml`](.markdownlint.yaml) and [`zizmor.yaml`](zizmor.yaml) into the repository root and add `megalinter-reports/` to `.gitignore`.
 
 Pull requests lint only changed files. To also lint the whole repository weekly, for example to catch newly published advisories for pinned action tags, create `.github/workflows/megalinter-scheduled.yaml`:
 
