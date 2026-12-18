@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.20.0](https://github.com/bruzit/github-actions-and-workflows/compare/v0.19.0...v0.20.0) (2026-12-18)
+
+### Features
+
+* **megalinter:** check generated readme table of contents ([40f2906](https://github.com/bruzit/github-actions-and-workflows/commit/40f290607c8524030bb735722e824e61de261119))
+
 ## [0.19.0](https://github.com/bruzit/github-actions-and-workflows/compare/v0.18.2...v0.19.0) (2026-12-18)
 
 ### Features
