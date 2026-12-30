@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.21.0](https://github.com/bruzit/github-actions-and-workflows/compare/v0.20.0...v0.21.0) (2026-12-30)
+
+### Features
+
+* check commit subjects on pull requests ([1fba6ba](https://github.com/bruzit/github-actions-and-workflows/commit/1fba6ba3dfa311820158f878e7ed350d71f724e6))
+
 ## [0.20.0](https://github.com/bruzit/github-actions-and-workflows/compare/v0.19.0...v0.20.0) (2026-12-18)
 
 ### Features
