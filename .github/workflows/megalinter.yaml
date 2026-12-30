@@ -18,6 +18,31 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  commits:
+    name: Conventional Commits
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-slim
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Check commit subjects
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          subjects=$(git log --no-merges --format=%s "$BASE_SHA..HEAD")
+          bad=$(grep -Ev '^(build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)(\([^)]+\))?!?: .+|^Revert "' <<< "$subjects" || true)
+          if [ -n "$bad" ]; then
+            echo "$bad"
+            echo "::error title=Not a Conventional Commit::Reword the commit subjects listed in the log."
+            exit 1
+          fi
+
   megalinter:
     name: MegaLinter
     runs-on: ubuntu-latest
