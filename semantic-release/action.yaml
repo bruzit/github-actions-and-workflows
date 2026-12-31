@@ -87,5 +87,5 @@ runs:
           [ "$(git rev-parse -q --verify "refs/tags/$major^{commit}")" = "$(git rev-parse "$tag^{commit}")" ] && continue
           git rev-parse -q --verify "refs/tags/$major" >/dev/null && ! git merge-base --is-ancestor "refs/tags/$major^{commit}" "$tag^{commit}" && { echo "::warning::$major not an ancestor of $tag, skipped"; continue; }
           git tag --force "$major" "$tag"
-          git push --force origin "refs/tags/$major" || { echo "::error::Cannot move $major to $tag (a workflow changed since). Move it by hand: git tag --force $major $tag && git push --force origin $major"; exit 1; }
+          git push --force origin "refs/tags/$major" || { echo "::error::Cannot move $major to $tag (a workflow changed since). Merge a fix or feat commit, its release moves $major"; exit 1; }
         done
