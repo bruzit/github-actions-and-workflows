@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.21.1](https://github.com/bruzit/github-actions-and-workflows/compare/v0.21.0...v0.21.1) (2026-12-31)
+
+### Bug Fixes
+
+* **semantic-release:** point to the next release when a major tag push is rejected ([d1b4bee](https://github.com/bruzit/github-actions-and-workflows/commit/d1b4bee600a9c63e3a13b1798c4b18016256054c))
+
 ## [0.21.0](https://github.com/bruzit/github-actions-and-workflows/compare/v0.20.0...v0.21.0) (2026-12-30)
 
 ### Features
